@@ -1,0 +1,450 @@
+#root {
+  margin: 0;
+  padding: 0;
+  text-align: center;
+    width: 100%;
+    height: 97vh;
+}
+
+.containerHome{
+    display: flex;
+    width: 100%;
+    height: 100%;
+    container-type: inline-size;
+}
+
+.containerHome > div {
+    flex: 1; /* Cada div ocupa el mismo espacio */
+    min-width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+p{
+    color: gray;
+}
+
+.BotonesForm{
+    margin: 1rem;
+    display: flex;
+    flex-direction: row;
+    gap: 1rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.formulario{
+
+    padding: 1rem;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+
+
+    gap: 1rem;
+    width: 90%;
+    height: 75%;
+}
+
+.containerPatrones{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.gallery {
+    display: flex;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    align-items: center;
+    gap: 16px; /* espacio entre tarjetas */
+    margin: 3rem;
+}
+
+.card {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,.07);
+    height: 350px; /* todas la misma altura */
+    width: 350px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.card-title {
+    margin: 0;
+    padding: 8px 12px;
+    font-size: 1rem;
+    font-weight: 600;
+    text-align: center;
+    color: #333;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+
+.card-image {
+    width: 100%;
+    height: 70%;          /* o una altura fija, por ejemplo 200px */
+    object-fit: cover;    /* recorta la imagen manteniendo proporción */
+    display: block;
+}
+
+
+#Menu {
+    position: relative; /* necesario para posicionar el fondo atrás */
+    height: 100vh; /* o el alto que quieras */
+    overflow: hidden; /* para que el blur no se salga */
+}
+
+#Menu::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    background-image: url("public/background.jpg");
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    filter: blur(3px); /* efecto blur */
+    z-index: -1; /* se queda detrás del contenido */
+}
+
+.containerHome > div:first-child {
+    border-right: 2px solid #ccc; /* puedes cambiar el color o grosor */
+}
+
+
+
+.LoginForm{
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+}
+
+.InputsBasicos{
+    display: flex;
+    justify-content: center;
+    flex-direction: column;
+    text-align: left;
+    margin: 15px;
+
+}
+
+.textoBonito{
+    text-align: left;
+}
+
+.inputSolo{
+    cursor: pointer;
+    transition: border-color 0.25s;
+    color: gray;
+    border: 1px solid burlywood;
+    background-color: navajowhite;
+}
+
+.inputSolo:hover{
+    border-color: #646cff;
+    background: #747bff;
+    color: wheat;
+}
+
+.inputSolo:focus,
+.inputsolo:focus-visible{
+    outline: 4px auto -webkit-focus-ring-color;
+}
+
+li{
+    color: gray;
+}
+
+
+
+/* Contenedor principal de la página de patrón */
+.patronContainer{
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: stretch;
+}
+
+/* Cabecera */
+.patronHeader{
+    padding: 1.5rem 2rem 0 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.patronLogo{
+    cursor: pointer;
+    font-size: 2.5rem;
+}
+
+/* Tarjeta central con mismo estilo que .card pero adaptada */
+.cardPatron{
+    background: rgba(255,255,255,0.9);
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0,0,0,.12);
+}
+
+.cardInner{
+    background: #fdf5e7;
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+}
+
+/* Título del patrón */
+.patronTitle{
+    margin: 0;
+    color: rgb(70,70,70);
+    text-shadow:
+            -1px -1px 0 navajowhite,
+            1px -1px 0 navajowhite,
+            -1px  1px 0 navajowhite,
+            1px  1px 0 navajowhite;
+}
+
+/* Tabs */
+.tabsContainer{
+    display: flex;
+    gap: .5rem;
+    margin-top: 1rem;
+    border-bottom: 2px solid burlywood;
+}
+
+.tabButton{
+    flex: 1;
+    padding: 0.6rem 0.8rem;
+    background-color: navajowhite;
+    border: 1px solid burlywood;
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+    color: gray;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.tabButton:hover{
+    background: #f3c89e;
+    color: black;
+}
+
+.tabActive{
+    background: #747bff;
+    color: white;
+    border-color: #646cff;
+    box-shadow: 0 -2px 6px rgba(0,0,0,.15);
+}
+
+/* Contenido de los tabs */
+.tabContent{
+    text-align: left;
+    margin-top: 0;
+}
+
+.descripcionTab p{
+    margin: 0.25rem 0;
+}
+
+/* “Píldoras” para etiquetas de dificultad y tiempo */
+.pill{
+    display: inline-block;
+    padding: 0.1rem 0.6rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    margin-right: 0.4rem;
+    background: navajowhite;
+    border: 1px solid burlywood;
+    color: rgb(70,70,70);
+}
+
+.pillDifficulty{
+    background: #f3cba6;
+}
+
+.pillTime{
+    background: #f3c89e;
+}
+
+/* Listas */
+.listaMateriales{
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.listaPasos{
+    padding-left: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+.listaPasos li{
+    margin-bottom: 0.4rem;
+}
+
+.pasoNum{
+    font-weight: 600;
+    color: burlywood;
+}
+
+/* Responsivo */
+@media (max-width: 768px){
+    .patronContainer{
+        padding: 1.5rem 1rem 2rem 1rem;
+    }
+
+    .cardInner{
+        padding: 1rem 1.2rem;
+    }
+
+    .tabsContainer{
+        flex-direction: column;
+        border-bottom: none;
+    }
+
+    .tabButton{
+        border-radius: 10px;
+        border-bottom: 1px solid burlywood;
+    }
+
+    .tabActive{
+        box-shadow: 0 0 6px rgba(0,0,0,.15);
+    }
+}
+
+
+.textOutline{
+    color:grey;
+    text-shadow:
+            -2px -2px 0 white,
+            2px -2px 0 white,
+            -2px  2px 0 white,
+            2px  2px 0 white;
+}
+
+input, textarea, select{
+    background: #f3cba6;
+    border: 1px solid transparent;
+    line-height: 28px;
+    color: rgb(70,70,70);
+    border-radius: 7px;
+}
+
+.backgroundBotonAdd{
+    background-color: navajowhite;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px grey solid;
+    border-radius: 25%;
+
+    cursor: pointer;
+}
+
+.backgroundBotonAdd:hover{
+    border-color: #090101;
+    background: #747bff;
+    color: white;
+}
+
+.addButton path {
+    fill: #555;
+    transition: fill 0.2s ease;
+}
+
+.backgroundBotonAdd:hover .addButton path {
+    fill: white;
+}
+
+select{
+    height: 35px;
+}
+
+#Title:hover{
+        border-color: #646cff;
+        color: cornflowerblue;
+}
+
+input:hover, textarea:hover, select:hover{
+    background: #f3c89e;
+    border: 1px white solid;
+    border-radius: 7px;
+    color: black;
+}
+
+.BotonesLogin{
+    display: flex;
+    gap: 1.5rem;
+    justify-content: center;
+    align-items: center;
+}
+
+.containerBotones {
+    display: flex;
+    flex-direction: column;
+    margin: 7rem;
+    gap: 2rem;
+}
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+@container (max-width: 1000px) {
+    .containerHome {
+        flex-direction: column;
+    }
+
+    .containerHome > div {
+        min-width: 100%;
+    }
+}
+
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
