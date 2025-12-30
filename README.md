@@ -1,73 +1,67 @@
-# React + TypeScript + Vite
+# FrontEndWaterMelonApp
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Este repositorio contiene el **frontend** de la aplicación WaterMelonApp, encargado de la interfaz de usuario y el consumo del backend expuesto por el proyecto `BackEndWaterMelonApp`.[web:27]  
 
-Currently, two official plugins are available:
+> ⚠️ **Importante:**  
+> Este proyecto (frontend y backend) está pensado **solo para ejecución en local** durante su fase actual de desarrollo. No hay conexión a ningún servidor remoto ni entorno de producción configurado.[conversation_history:1]
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Alcance actual del proyecto
 
-## React Compiler
+- El backend `BackEndWaterMelonApp` se ejecuta en tu máquina (por ejemplo, en `http://localhost:8080`) y solo es accesible desde tu entorno local.[conversation_history:1]  
+- El frontend se conecta únicamente a ese backend local mediante la URL configurada (por ejemplo, `http://localhost:8080`), sin emplear dominios públicos ni servicios en la nube.[conversation_history:1]  
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Uso exclusivo en local
 
-## Expanding the ESLint configuration
+- Las variables de entorno y ejemplos de configuración (`API_BASE_URL`, `REACT_APP_API_URL`, etc.) deben apuntar a `localhost` mientras el proyecto esté en esta fase.[conversation_history:1]  
+- Cualquier despliegue en producción o conexión a un servidor externo se considerará una fase futura y requerirá cambios adicionales en la configuración y la seguridad del proyecto.[conversation_history:1]  
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+## Descripción
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+- Aplicación web/móvil desarrollada en JavaScript/TypeScript que muestra y gestiona los datos de WaterMelonApp.[web:6][web:27]  
+- Consume la API REST del backend para autenticación, operaciones CRUD y, opcionalmente, sincronización offline-first (por ejemplo, usando WatermelonDB u otra base de datos local).[web:6][web:27]  
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## Requisitos previos
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- **Node.js** (versión LTS recomendada, por ejemplo 18.x o superior).[web:6]  
+- **npm** o **yarn** para la instalación de dependencias del proyecto.[web:6]  
+- Backend `BackEndWaterMelonApp` en ejecución o una URL de API válida para configurar la conexión.[web:27][web:28]  
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Instalación y ejecución en desarrollo
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+1. Clonar el repositorio frontend:  
+git clone https://github.com/Exhodus/FrontEndWaterMelonApp.git
+
+2. Entrar en el directorio del proyecto:  
+cd FrontEndWaterMelonApp
+
+3. Instalar dependencias:  
+npm install
+o
+yarn install
+
+4. Definir la URL del backend en las variables de entorno (ejemplo con Create React App):[web:28][web:31]  
+.env.development
+REACT_APP_API_URL=http://localhost:8080
+
+5. Ejecutar el servidor de desarrollo:  
+npm start
+
+o
+yarn start
+
+La aplicación se abrirá en `http://localhost:3000` (o el puerto configurado).[web:28]  
+
+## Relación con el backend
+
+- El frontend se comunica con el backend `BackEndWaterMelonApp` usando la URL definida en `REACT_APP_API_URL` para todas las peticiones HTTP (por ejemplo, con `fetch` o `axios`).[web:28][web:31]  
+- Para escenarios offline-first con WatermelonDB, el frontend sincroniza con endpoints especiales del backend (`/sync`, etc.), siguiendo el protocolo de sincronización descrito en la documentación de WatermelonDB.[web:6][web:27]  
+
+## Scripts habituales
+
+Los scripts pueden variar según la configuración, pero normalmente se incluyen:[web:28]  
+
+- `npm start` / `yarn start`: Arranca el servidor de desarrollo.  
+- `npm test` / `yarn test`: Ejecuta los tests de la aplicación.  
+- `npm run build` / `yarn build`: Genera el build optimizado para producción.  
+- `npm run lint` / `yarn lint`: Lanza el linter
